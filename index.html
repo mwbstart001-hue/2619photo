@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>互联网影响新体验 - 信息科技课程</title>
+    <style>
+        :root {
+            --bg-color: #0a0e1a;
+            --sidebar-bg: rgba(13, 27, 46, 0.8);
+            --accent-color: #00d4ff;
+            --accent-glow: rgba(0, 212, 255, 0.4);
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(0, 212, 255, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(123, 47, 247, 0.05) 0%, transparent 40%);
+        }
+
+        /* 顶部标题栏 */
+        header {
+            padding: 2rem;
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(13, 27, 46, 0.9), transparent);
+            border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, #00d4ff, #7b2ff7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        /* 主体布局 */
+        .main-container {
+            display: flex;
+            flex: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 1rem;
+            gap: 2rem;
+        }
+
+        /* 侧边导航 */
+        nav {
+            width: 280px;
+            flex-shrink: 0;
+        }
+
+        .sidebar {
+            background: var(--sidebar-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 2rem;
+        }
+
+        .nav-item {
+            padding: 1rem;
+            margin-bottom: 0.8rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            border: 1px solid transparent;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--accent-color);
+            transform: translateX(5px);
+        }
+
+        .nav-item.active {
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--accent-color);
+            border-color: rgba(0, 212, 255, 0.3);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .nav-item i {
+            font-size: 1.2rem;
+        }
+
+        /* 内容区域 */
+        .content-area {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 30px;
+            background: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        /* 视频容器 */
+        .video-container {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            aspect-ratio: 16 / 9;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* 文字内容 */
+        .text-content {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            white-space: pre-wrap;
+        }
+
+        /* 控制按钮 */
+        .controls {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all var(--transition-speed);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-audio {
+            background: linear-gradient(135deg, #00d4ff, #008fb3);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+        }
+
+        .btn-audio:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 212, 255, 0.5);
+        }
+
+        .btn-audio.playing {
+            background: linear-gradient(135deg, #ff4b2b, #ff416c);
+            box-shadow: 0 4px 15px rgba(255, 75, 43, 0.3);
+        }
+
+        /* 底部信息 */
+        footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 2rem;
+            background: rgba(13, 27, 46, 0.5);
+        }
+
+        footer p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 1024px) {
+            .main-container {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            nav {
+                width: 100%;
+            }
+
+            .sidebar {
+                position: static;
+                display: flex;
+                overflow-x: auto;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .nav-item {
+                margin-bottom: 0;
+                white-space: nowrap;
+                flex-shrink: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-card {
+                padding: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* 章节图片缩略图 */
+        .section-image-container {
+            width: 100%;
+            height: 300px; /* 固定缩略图高度 */
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: zoom-in;
+            position: relative;
+            transition: all var(--transition-speed);
+            background: #000;
+        }
+
+        .section-image-container:hover {
+            transform: scale(1.01);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+        }
+
+        /* 悬停提示遮罩 */
+        .section-image-container::after {
+            content: '🔍 点击查看大图';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 212, 255, 0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-weight: 600;
+            font-size: 1.1rem;
+            opacity: 0;
+            transition: opacity var(--transition-speed);
+            backdrop-filter: blur(2px);
+        }
+
+        .section-image-container:hover::after {
+            opacity: 1;
+        }
+
+        .section-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* 确保图片在缩略图容器中剪裁得体 */
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .section-image-container:hover .section-image {
+            transform: scale(1.05);
+        }
+
+        /* Lightbox 模态框 */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            cursor: zoom-out;
+            opacity: 0;
+            transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 8px;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .lightbox.active img {
+            transform: scale(1);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+
+<body onclick="if(event.target.classList.contains('lightbox')) closeLightbox()">
+
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <img src="" id="lightbox-img" alt="放大查看">
+    </div>
+
+    <header>
+        <h1>互联网影响新体验</h1>
+        <p>信息科技课程</p>
+    </header>
+
+    <div class="main-container">
+        <nav>
+            <div class="sidebar" id="sidebar">
+                <!-- 导航项将由 JS 渲染 -->
+            </div>
+        </nav>
+
+        <main class="content-area" id="content-root">
+            <!-- 章节内容将由 JS 渲染 -->
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 信息科技教育平台 - 互联网专题</p>
+        <p>指导教师：信息技术组 | 学校：智慧实验中学</p>
+    </footer>
+
+    <script>
+        const sections = [
+            {
+                id: 'industry',
+                title: '互联网 + 工业',
+                video: '互联网+工业.mp4',
+                image: 'internet_plus_industry_1772157933084.png',
+                content: `“互联网+工业”又被称为工业4.0或智能制造。它通过物联网、大数据和人工智能技术，将传统工厂转变为“数字工厂”。\n\n核心特点：\n1. 智能化生产：机器之间可以自动交流，优化生产效率。\n2. 个性化定制：消费者可以直接下单定制产品，流水线自动调整。\n3. 预测性维护：通过传感器监控设备状态，在故障发生前进行提醒。`
+            },
+            {
+                id: 'traffic',
+                title: '互联网 + 交通',
+                video: '互联网+交通.mp4',
+                image: 'internet_plus_traffic_1772157951771.png',
+                content: `互联网正在彻底改变我们的出行方式。智慧交通系统利用实时数据流，让城市交通变得更加高效和安全。\n\n核心应用：\n1. 共享出行：网约车、共享单车极大方便了短途和长途通勤。\n2. 自动驾驶：AI算法配合高精度地图，实现车辆的自主导航。\n3. 智慧导航：实时更新路况，避开拥堵，预测到达时间。`
+            },
+            {
+                id: 'education',
+                title: '互联网 + 教育',
+                video: '互联网+教育.mp4',
+                image: 'internet_plus_education_1772157967200.png',
+                content: `“互联网+教育”让优质的教育资源跨越地理限制。无论是大城市的学校还是偏远乡村，学生都能享受到同样高质量的课程。\n\n精彩变革：\n1. 在线课堂：通过直播和录播，随时随地开启学习之旅。\n2. 虚拟实验室：利用VR技术进行科学实验，既安全又直观。\n3. 个性化学习：AI根据每个学生的掌握程度，推送最适合的学习资料。`
+            },
+            {
+                id: 'research',
+                title: '互联网 + 科研',
+                video: '互联网+科研.mp4',
+                image: 'internet_plus_research_1772157993044.png',
+                content: `互联网加速了科学研究的步伐。科研人员利用云计算和全球协作网络，以前所未有的速度解析病毒基因、探索星空或模拟气候变化。\n\n关键作用：\n1. 算力共享：利用超级计算机和云端集群处理海量科研数据。\n2. 全球协作：科学家在云端共享论文、数据和实验结果。\n3. 开放科学：科研成果更快速地传播到世界各地。`
+            },
+            {
+                id: 'agriculture',
+                title: '互联网 + 农业',
+                video: '互联网+农业.mp4',
+                image: 'internet_plus_agriculture_1772158009353.png',
+                content: `“互联网+农业”开启了精准农业的新时代。农民们现在可以使用手机查看土壤湿度，或者遥控无人机给农作物施肥。\n\n创新亮点：\n1. 环境监测：传感器实时监测温度、湿度 and 酸碱度。\n2. 无人机植保：效率比人工高出数十倍，且喷洒更均匀。\n3. 农产品溯源：扫描二维码即可查到作物种在哪、谁种的、用了什么肥。`
+            },
+            {
+                id: 'medical',
+                title: '互联网 + 医疗',
+                video: '互联网+医疗.mp4',
+                image: 'internet_plus_medical_1772158023631.png',
+                content: `互联网让看病变得更简单、更高效。通过远程医疗和AI诊断，医疗服务正在从“医院中心”向“患者个人中心”转变。\n\n未来体验：\n1. 远程问诊：足不出户就能与顶级医生面对面视频咨询。\n2. AI影像助手：AI帮助医生快速识别X光片或CT中的微小病变。\n3. 智慧健康助手：智能穿戴设备实时监控心率和睡眠，提醒健康风险。`
+            }
+        ];
+
+        let currentSectionId = 'industry';
+        let isSpeaking = false;
+        const synth = window.speechSynthesis;
+        let utterance = null;
+
+        const sidebar = document.getElementById('sidebar');
+        const contentRoot = document.getElementById('content-root');
+
+        // 初始化导航
+        function initNav() {
+            sidebar.innerHTML = sections.map(s => `
+                <div class="nav-item ${s.id === currentSectionId ? 'active' : ''}" 
+                     onclick="switchSection('${s.id}')">
+                    ${s.title}
+                </div>
+            `).join('');
+        }
+
+        // 切换章节
+        function switchSection(id) {
+            if (id === currentSectionId) return;
+
+            stopAudio();
+            currentSectionId = id;
+            initNav();
+            renderContent();
+        }
+
+        // 渲染内容
+        function renderContent() {
+            const section = sections.find(s => s.id === currentSectionId);
+            contentRoot.innerHTML = `
+                <div class="section-card">
+                    <h2 class="section-title">${section.title}</h2>
+                    
+                    <div class="section-image-container" onclick="openLightbox('${section.image}')">
+                        <img src="${section.image}" class="section-image" alt="${section.title}">
+                    </div>
+
+                    <div class="video-container">
+                        <video controls poster="https://via.placeholder.com/800x450/0d1b2e/00d4ff?text=${encodeURIComponent(section.title)}">
+                            <source src="${section.video}" type="video/mp4">
+                            您的浏览器不支持 video 标签，或视频文件不存在。
+                        </video>
+                    </div>
+
+                    <div class="text-content" id="text-to-read">${section.content.replace(/\n/g, '<br>')}</div>
+
+                    <div class="controls">
+                        <button class="btn btn-audio" id="audio-btn" onclick="toggleAudio()">
+                            <span id="btn-icon">🔊</span>
+                            <span id="btn-text">播放语音讲解</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Lightbox 控制
+        function openLightbox(src) {
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            img.src = src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden'; // 禁止背景滚动
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+
+        // 音频控制
+        function toggleAudio() {
+            const section = sections.find(s => s.id === currentSectionId);
+            const btn = document.getElementById('audio-btn');
+            const icon = document.getElementById('btn-icon');
+            const text = document.getElementById('btn-text');
+
+            if (isSpeaking) {
+                if (synth.paused) {
+                    synth.resume();
+                    updateBtnState(true);
+                } else {
+                    synth.pause();
+                    updateBtnState(false, true);
+                }
+            } else {
+                startSpeaking(section.content.replace(/\\n/g, ' '));
+            }
+        }
+
+        function startSpeaking(text) {
+            stopAudio(); // 确保重置
+
+            utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'zh-CN';
+            utterance.rate = 0.95;
+            utterance.pitch = 1.0;
+
+            utterance.onstart = () => {
+                isSpeaking = true;
+                updateBtnState(true);
+            };
+
+            utterance.onend = () => {
+                resetAudioState();
+            };
+
+            utterance.onerror = (event) => {
+                console.error('SpeechSynthesis Error:', event);
+                resetAudioState();
+            };
+
+            synth.speak(utterance);
+        }
+
+        function stopAudio() {
+            synth.cancel();
+            resetAudioState();
+        }
+
+        function resetAudioState() {
+            isSpeaking = false;
+            updateBtnState(false);
+        }
+
+        function updateBtnState(playing, paused = false) {
+            const btn = document.getElementById('audio-btn');
+            const icon = document.getElementById('btn-icon');
+            const text = document.getElementById('btn-text');
+
+            if (!btn) return;
+
+            if (playing) {
+                btn.classList.add('playing');
+                icon.innerText = '⏸';
+                text.innerText = '暂停播放';
+            } else if (paused) {
+                btn.classList.remove('playing');
+                icon.innerText = '▶';
+                text.innerText = '继续播放';
+            } else {
+                btn.classList.remove('playing');
+                icon.innerText = '🔊';
+                text.innerText = '播放语音讲解';
+            }
+        }
+
+        // 初始运行
+        window.addEventListener('load', () => {
+            initNav();
+            renderContent();
+
+            // 某些浏览器需要用户交互后才能使用 SpeechSynthesis
+            console.log("页面已就绪。点击导航切换章节，点击按钮播放语音。");
+        });
+    </script>
+</body>
+
+</html>
