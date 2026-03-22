@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>互联网影响新体验 - 信息科技课程</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 头部区域 -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="main-title">互联网影响新体验</h1>
+                <p class="sub-title">信息科技课程</p>
+            </div>
+            <div class="tech-decoration">
+                <div class="circuit-line"></div>
+                <div class="circuit-line"></div>
+                <div class="circuit-line"></div>
+            </div>
+        </header>
+
+        <!-- 主内容区域 -->
+        <main class="main-content">
+            <!-- 章节导航 -->
+            <nav class="chapter-nav" id="chapterNav">
+                <div class="nav-header">
+                    <span class="nav-icon">📚</span>
+                    <span class="nav-title">知识点导航</span>
+                </div>
+                <ul class="chapter-list">
+                    <li class="chapter-item active" data-chapter="industry">
+                        <span class="chapter-icon">🏭</span>
+                        <span class="chapter-name">互联网+工业</span>
+                    </li>
+                    <li class="chapter-item" data-chapter="transport">
+                        <span class="chapter-icon">🚗</span>
+                        <span class="chapter-name">互联网+交通</span>
+                    </li>
+                    <li class="chapter-item" data-chapter="education">
+                        <span class="chapter-icon">📖</span>
+                        <span class="chapter-name">互联网+教育</span>
+                    </li>
+                    <li class="chapter-item" data-chapter="research">
+                        <span class="chapter-icon">🔬</span>
+                        <span class="chapter-name">互联网+科研</span>
+                    </li>
+                    <li class="chapter-item" data-chapter="agriculture">
+                        <span class="chapter-icon">🌾</span>
+                        <span class="chapter-name">互联网+农业</span>
+                    </li>
+                    <li class="chapter-item" data-chapter="medical">
+                        <span class="chapter-icon">🏥</span>
+                        <span class="chapter-name">互联网+医疗</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- 内容展示区 -->
+            <section class="content-area" id="contentArea">
+                <!-- 章节标题 -->
+                <h2 class="content-title" id="contentTitle">互联网+工业</h2>
+
+                <!-- 视频区域 -->
+                <div class="video-container">
+                    <video id="knowledgeVideo" controls poster="">
+                        <source src="互联网+工业.mp4" type="video/mp4">
+                        您的浏览器不支持视频播放
+                    </video>
+                </div>
+
+                <!-- 音频控制区域 -->
+                <div class="audio-control">
+                    <button class="audio-btn" id="audioBtn">
+                        <span class="audio-icon" id="audioIcon">▶️</span>
+                        <span class="audio-text" id="audioText">播放音频讲解</span>
+                    </button>
+                    <div class="audio-progress" id="audioProgress">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                </div>
+
+                <!-- 文字内容区域 -->
+                <article class="text-content" id="textContent">
+                    <p>工业互联网是新一代信息通信技术与工业经济深度融合的新型基础设施、应用模式和工业生态，通过对人、机、物、系统等的全面连接，构建起覆盖全产业链、全价值链的全新制造和服务体系。</p>
+                    
+                    <p>在工业领域，互联网技术的应用带来了革命性的变化：</p>
+                    
+                    <div class="highlight-box">
+                        <h3>🎯 智能制造</h3>
+                        <p>通过物联网技术，工厂中的机器设备可以实时互联互通，实现生产过程的自动化和智能化。传感器收集的数据帮助工程师优化生产流程，提高产品质量。</p>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <h3>📊 数据驱动决策</h3>
+                        <p>大数据分析让企业能够预测设备故障、优化库存管理、精准把握市场需求，从而降低运营成本，提高生产效率。</p>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <h3>🌐 远程监控与维护</h3>
+                        <p>工程师可以通过互联网远程监控设备运行状态，及时发现并解决问题，大大减少停机时间和维护成本。</p>
+                    </div>
+                    
+                    <p>工业互联网正在推动制造业向数字化、网络化、智能化方向转型，为"中国制造2025"战略的实施提供了强有力的技术支撑。</p>
+                </article>
+            </section>
+        </main>
+
+        <!-- 底部信息 -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <p class="copyright">© 2024 信息科技课程教学平台 版权所有</p>
+                </div>
+                <div class="footer-section">
+                    <p class="school-info">XX中学 信息科技教研组</p>
+                    <p class="teacher-info">授课教师：XXX</p>
+                </div>
+            </div>
+            <div class="tech-footer-decoration">
+                <div class="footer-line"></div>
+                <div class="footer-dot"></div>
+                <div class="footer-line"></div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
