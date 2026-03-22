@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>互联网影响新体验 - 信息科技课程</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #00d4ff;
+            --secondary-color: #7c3aed;
+            --accent-color: #06b6d4;
+            --bg-dark: #0f172a;
+            --bg-card: rgba(30, 41, 59, 0.8);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border-glow: rgba(0, 212, 255, 0.3);
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(124, 58, 237, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 212, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(6, 182, 212, 0.1) 0%, transparent 40%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 30px;
+            background: linear-gradient(180deg, rgba(124, 58, 237, 0.2) 0%, transparent 100%);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 200%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+            animation: headerGlow 3s linear infinite;
+        }
+
+        @keyframes headerGlow {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .main-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            text-shadow: 0 0 40px rgba(0, 212, 255, 0.3);
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            color: var(--text-secondary);
+            font-weight: 300;
+            letter-spacing: 3px;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+            min-height: 600px;
+        }
+
+        nav {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-glow);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .nav-title {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-title::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+
+        .nav-list {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 8px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(0, 212, 255, 0.1), transparent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::before {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--text-primary);
+            border-color: var(--border-glow);
+            transform: translateX(5px);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(124, 58, 237, 0.2));
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+        }
+
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .content-area {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 35px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-glow);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chapter {
+            display: none;
+        }
+
+        .chapter.active {
+            display: block;
+        }
+
+        .chapter-title {
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(0, 212, 255, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .chapter-title::before {
+            content: '';
+            width: 6px;
+            height: 35px;
+            background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
+            border-radius: 3px;
+        }
+
+        .video-container {
+            margin-bottom: 30px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(0, 212, 255, 0.1);
+            border: 1px solid var(--border-glow);
+            background: #000;
+        }
+
+        .video-container video {
+            width: 100%;
+            display: block;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+        }
+
+        .audio-control {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(0, 212, 255, 0.1));
+            border-radius: 12px;
+            border: 1px solid rgba(124, 58, 237, 0.3);
+        }
+
+        .audio-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--primary-color);
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(124, 58, 237, 0.2));
+            color: var(--primary-color);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-size: 1.3rem;
+        }
+
+        .audio-btn:hover {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.4), rgba(124, 58, 237, 0.4));
+            transform: scale(1.1);
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.4);
+        }
+
+        .audio-btn.playing {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.4); }
+            50% { box-shadow: 0 0 0 15px rgba(0, 212, 255, 0); }
+        }
+
+        .audio-info {
+            flex: 1;
+        }
+
+        .audio-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+        }
+
+        .audio-status {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .text-content {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            line-height: 2;
+        }
+
+        .text-content p {
+            margin-bottom: 20px;
+            text-indent: 2em;
+            color: var(--text-primary);
+        }
+
+        .text-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .key-point {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(124, 58, 237, 0.1));
+            padding: 15px 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+            margin: 20px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 40px;
+            background: linear-gradient(180deg, transparent, rgba(124, 58, 237, 0.1));
+            border-radius: 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .school-info {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .teacher-info {
+            color: var(--text-secondary);
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            opacity: 0.7;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                position: relative;
+                top: 0;
+            }
+
+            .nav-list {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 10px;
+            }
+
+            .nav-item {
+                margin-bottom: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            header {
+                padding: 30px 15px;
+            }
+
+            .content-area {
+                padding: 20px;
+            }
+
+            .text-content {
+                padding: 20px;
+            }
+
+            .audio-control {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .nav-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-list {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-link {
+                padding: 12px 15px;
+            }
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 3px solid rgba(0, 212, 255, 0.2);
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .image-container {
+            margin: 20px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-glow);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .image-container:hover {
+            transform: scale(1.02);
+        }
+
+        .image-container img {
+            width: 100%;
+            display: block;
+        }
+
+        .image-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .image-modal.active {
+            display: flex;
+        }
+
+        .image-modal img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+            box-shadow: 0 0 50px rgba(0, 212, 255, 0.3);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader"></div>
+    </div>
+
+    <div class="image-modal" id="imageModal">
+        <span class="modal-close" onclick="closeImageModal()">&times;</span>
+        <img id="modalImage" src="" alt="放大图片">
+    </div>
+
+    <div class="container">
+        <header>
+            <h1 class="main-title">互联网影响新体验</h1>
+            <p class="subtitle">信息科技课程</p>
+        </header>
+
+        <main class="main-content">
+            <nav>
+                <div class="nav-title">知识点导航</div>
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a class="nav-link active" data-chapter="industry" onclick="switchChapter('industry')">
+                            <span class="nav-icon">🏭</span>
+                            互联网+工业
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-chapter="traffic" onclick="switchChapter('traffic')">
+                            <span class="nav-icon">🚗</span>
+                            互联网+交通
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-chapter="education" onclick="switchChapter('education')">
+                            <span class="nav-icon">📚</span>
+                            互联网+教育
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-chapter="research" onclick="switchChapter('research')">
+                            <span class="nav-icon">🔬</span>
+                            互联网+科研
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-chapter="agriculture" onclick="switchChapter('agriculture')">
+                            <span class="nav-icon">🌾</span>
+                            互联网+农业
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-chapter="medical" onclick="switchChapter('medical')">
+                            <span class="nav-icon">🏥</span>
+                            互联网+医疗
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <section class="content-area">
+                <article class="chapter active" id="chapter-industry">
+                    <h2 class="chapter-title">互联网+工业</h2>
+                    <div class="video-container">
+                        <video controls preload="metadata">
+                            <source src="互联网+工业.mp4" type="video/mp4">
+                            您的浏览器不支持视频播放
+                        </video>
+                    </div>
+                    <div class="audio-control">
+                        <button class="audio-btn" id="audio-btn-industry" onclick="toggleAudio('industry')">
+                            ▶
+                        </button>
+                        <div class="audio-info">
+                            <div class="audio-label">语音讲解</div>
+                            <div class="audio-status" id="audio-status-industry">点击播放音频讲解</div>
+                        </div>
+                    </div>
+                    <div class="text-content" id="text-industry">
+                        <p>互联网与工业的深度融合，正在推动传统工业向<span class="highlight">智能制造</span>转型升级。通过物联网、大数据、云计算等技术，工业企业实现了生产过程的数字化、网络化和智能化。</p>
+                        <div class="key-point">
+                            <strong>核心知识点：</strong>工业互联网平台能够实时采集生产数据，实现设备远程监控和预测性维护，大大提高了生产效率和产品质量。
+                        </div>
+                        <p>例如，智能工厂中的机器人可以通过互联网协同工作，实现柔性生产；供应链管理系统可以实时追踪原材料和产品流向，优化库存管理。这些变革不仅降低了生产成本，还缩短了产品上市周期，为企业带来了巨大的竞争优势。</p>
+                        <p>工业互联网的发展还催生了新的商业模式，如<span class="highlight">个性化定制</span>、<span class="highlight">服务型制造</span>等，让传统制造业焕发出新的活力。</p>
+                    </div>
+                </article>
+
+                <article class="chapter" id="chapter-traffic">
+                    <h2 class="chapter-title">互联网+交通</h2>
+                    <div class="video-container">
+                        <video controls preload="metadata">
+                            <source src="互联网+交通.mp4" type="video/mp4">
+                            您的浏览器不支持视频播放
+                        </video>
+                    </div>
+                    <div class="audio-control">
+                        <button class="audio-btn" id="audio-btn-traffic" onclick="toggleAudio('traffic')">
+                            ▶
+                        </button>
+                        <div class="audio-info">
+                            <div class="audio-label">语音讲解</div>
+                            <div class="audio-status" id="audio-status-traffic">点击播放音频讲解</div>
+                        </div>
+                    </div>
+                    <div class="text-content" id="text-traffic">
+                        <p>互联网技术的应用让交通出行变得更加便捷和智能。<span class="highlight">智能交通系统</span>通过大数据分析和人工智能技术，实现了交通流量的实时监控和优化调度。</p>
+                        <div class="key-point">
+                            <strong>核心知识点：</strong>导航应用可以根据实时路况为用户规划最优路线，共享出行平台让出行资源得到更高效的利用。
+                        </div>
+                        <p>网约车服务的兴起改变了人们的出行方式，通过手机APP就能轻松叫车、支付，整个过程简单便捷。同时，<span class="highlight">电子不停车收费系统（ETC）</span>的普及，大大提高了高速公路通行效率，减少了拥堵和尾气排放。</p>
+                        <p>未来，随着自动驾驶技术的发展，互联网与交通的融合将更加深入，为人们带来更安全、更高效的出行体验。</p>
+                    </div>
+                </article>
+
+                <article class="chapter" id="chapter-education">
+                    <h2 class="chapter-title">互联网+教育</h2>
+                    <div class="video-container">
+                        <video controls preload="metadata">
+                            <source src="互联网+教育.mp4" type="video/mp4">
+                            您的浏览器不支持视频播放
+                        </video>
+                    </div>
+                    <div class="audio-control">
+                        <button class="audio-btn" id="audio-btn-education" onclick="toggleAudio('education')">
+                            ▶
+                        </button>
+                        <div class="audio-info">
+                            <div class="audio-label">语音讲解</div>
+                            <div class="audio-status" id="audio-status-education">点击播放音频讲解</div>
+                        </div>
+                    </div>
+                    <div class="text-content" id="text-education">
+                        <p>互联网正在深刻改变教育的形态和方式。<span class="highlight">在线教育平台</span>打破了时间和空间的限制，让优质教育资源能够惠及更多学习者。</p>
+                        <div class="key-point">
+                            <strong>核心知识点：</strong>慕课（MOOC）、直播课堂、在线作业系统等应用，让学习变得更加灵活和个性化。
+                        </div>
+                        <p>学生可以根据自己的节奏和兴趣选择学习内容，通过视频、动画、互动练习等多种形式加深理解。教师可以利用大数据分析学生的学习情况，提供针对性的指导和帮助。</p>
+                        <p><span class="highlight">智慧校园</span>建设也在不断推进，从智能考勤到电子班牌，从在线选课到成绩查询，互联网技术让校园管理更加高效，让家校沟通更加便捷。</p>
+                    </div>
+                </article>
+
+                <article class="chapter" id="chapter-research">
+                    <h2 class="chapter-title">互联网+科研</h2>
+                    <div class="video-container">
+                        <video controls preload="metadata">
+                            <source src="互联网+科研.mp4" type="video/mp4">
+                            您的浏览器不支持视频播放
+                        </video>
+                    </div>
+                    <div class="audio-control">
+                        <button class="audio-btn" id="audio-btn-research" onclick="toggleAudio('research')">
+                            ▶
+                        </button>
+                        <div class="audio-info">
+                            <div class="audio-label">语音讲解</div>
+                            <div class="audio-status" id="audio-status-research">点击播放音频讲解</div>
+                        </div>
+                    </div>
+                    <div class="text-content" id="text-research">
+                        <p>互联网为科学研究带来了革命性的变化。<span class="highlight">科研云平台</span>让全球科学家能够共享数据、协同研究，加速了科学发现的进程。</p>
+                        <div class="key-point">
+                            <strong>核心知识点：</strong>大数据分析、分布式计算等技术，让处理海量科研数据成为可能，为复杂科学问题的研究提供了强大支撑。
+                        </div>
+                        <p>开放获取期刊和预印本平台的兴起，让科研成果的传播更加迅速和广泛。科学家可以通过互联网发布研究成果，与全球同行交流讨论，促进知识的快速迭代和创新。</p>
+                        <p>公民科学项目让普通人也能参与科学研究，通过互联网收集数据、分析样本，为科学事业贡献力量。这种<span class="highlight">众包科研</span>模式拓展了科学研究的边界。</p>
+                    </div>
+                </article>
+
+                <article class="chapter" id="chapter-agriculture">
+                    <h2 class="chapter-title">互联网+农业</h2>
+                    <div class="video-container">
+                        <video controls preload="metadata">
+                            <source src="互联网+农业.mp4" type="video/mp4">
+                            您的浏览器不支持视频播放
+                        </video>
+                    </div>
+                    <div class="audio-control">
+                        <button class="audio-btn" id="audio-btn-agriculture" onclick="toggleAudio('agriculture')">
+                            ▶
+                        </button>
+                        <div class="audio-info">
+                            <div class="audio-label">语音讲解</div>
+                            <div class="audio-status" id="audio-status-agriculture">点击播放音频讲解</div>
+                        </div>
+                    </div>
+                    <div class="text-content" id="text-agriculture">
+                        <p>互联网技术正在推动传统农业向<span class="highlight">智慧农业</span>转型。通过传感器、无人机、卫星遥感等技术，农民可以实时监测土壤湿度、作物生长状况和病虫害情况。</p>
+                        <div class="key-point">
+                            <strong>核心知识点：</strong>精准农业利用大数据分析，实现精确施肥、灌溉和病虫害防治，既提高了产量，又保护了环境。
+                        </div>
+                        <p>农产品电商平台让农民能够直接对接消费者，减少中间环节，增加收入。消费者可以通过扫码追溯农产品的生产全过程，确保食品安全。</p>
+                        <p><span class="highlight">农业物联网</span>的应用，让温室大棚、养殖场实现了智能化管理。自动控温、自动喂料、智能监控等系统，大大降低了劳动强度，提高了生产效率。</p>
+                    </div>
+                </article>
+
+                <article class="chapter" id="chapter-medical">
+                    <h2 class="chapter-title">互联网+医疗</h2>
+                    <div class="video-container">
+                        <video controls preload="metadata">
+                            <source src="互联网+医疗.mp4" type="video/mp4">
+                            您的浏览器不支持视频播放
+                        </video>
+                    </div>
+                    <div class="audio-control">
+                        <button class="audio-btn" id="audio-btn-medical" onclick="toggleAudio('medical')">
+                            ▶
+                        </button>
+                        <div class="audio-info">
+                            <div class="audio-label">语音讲解</div>
+                            <div class="audio-status" id="audio-status-medical">点击播放音频讲解</div>
+                        </div>
+                    </div>
+                    <div class="text-content" id="text-medical">
+                        <p>互联网与医疗的结合，正在改变传统的就医模式。<span class="highlight">远程医疗</span>让偏远地区的患者也能享受到优质医疗资源，通过视频问诊、远程会诊等方式解决看病难的问题。</p>
+                        <div class="key-point">
+                            <strong>核心知识点：</strong>电子健康档案实现了医疗信息的互联互通，患者在不同医院就诊时，医生可以快速了解病史，提高诊疗效率。
+                        </div>
+                        <p>预约挂号、在线缴费、报告查询等服务让就医流程更加便捷。健康管理APP可以实时监测心率、血压等健康指标，帮助人们更好地管理自己的健康。</p>
+                        <p>人工智能辅助诊断系统能够快速分析医学影像，辅助医生发现早期病变。<span class="highlight">互联网医院</span>的建设，让常见病、慢性病的复诊可以在线完成，大大方便了患者。</p>
+                    </div>
+                </article>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <div class="school-info">XX中学 信息科技教研组</div>
+                <div class="teacher-info">授课教师：XXX | 联系方式：xxx@school.edu.cn</div>
+                <div class="copyright">© 2024 信息科技课程教学资源 | 仅供学习使用</div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        let currentChapter = 'industry';
+        let speechSynthesis = window.speechSynthesis;
+        let currentUtterance = null;
+        let isPlaying = false;
+
+        const chapterTexts = {
+            industry: `互联网与工业的深度融合，正在推动传统工业向智能制造转型升级。通过物联网、大数据、云计算等技术，工业企业实现了生产过程的数字化、网络化和智能化。
+            
+核心知识点：工业互联网平台能够实时采集生产数据，实现设备远程监控和预测性维护，大大提高了生产效率和产品质量。
+
+例如，智能工厂中的机器人可以通过互联网协同工作，实现柔性生产；供应链管理系统可以实时追踪原材料和产品流向，优化库存管理。这些变革不仅降低了生产成本，还缩短了产品上市周期，为企业带来了巨大的竞争优势。
+
+工业互联网的发展还催生了新的商业模式，如个性化定制、服务型制造等，让传统制造业焕发出新的活力。`,
+            
+            traffic: `互联网技术的应用让交通出行变得更加便捷和智能。智能交通系统通过大数据分析和人工智能技术，实现了交通流量的实时监控和优化调度。
+
+核心知识点：导航应用可以根据实时路况为用户规划最优路线，共享出行平台让出行资源得到更高效的利用。
+
+网约车服务的兴起改变了人们的出行方式，通过手机APP就能轻松叫车、支付，整个过程简单便捷。同时，电子不停车收费系统ETC的普及，大大提高了高速公路通行效率，减少了拥堵和尾气排放。
+
+未来，随着自动驾驶技术的发展，互联网与交通的融合将更加深入，为人们带来更安全、更高效的出行体验。`,
+            
+            education: `互联网正在深刻改变教育的形态和方式。在线教育平台打破了时间和空间的限制，让优质教育资源能够惠及更多学习者。
+
+核心知识点：慕课、直播课堂、在线作业系统等应用，让学习变得更加灵活和个性化。
+
+学生可以根据自己的节奏和兴趣选择学习内容，通过视频、动画、互动练习等多种形式加深理解。教师可以利用大数据分析学生的学习情况，提供针对性的指导和帮助。
+
+智慧校园建设也在不断推进，从智能考勤到电子班牌，从在线选课到成绩查询，互联网技术让校园管理更加高效，让家校沟通更加便捷。`,
+            
+            research: `互联网为科学研究带来了革命性的变化。科研云平台让全球科学家能够共享数据、协同研究，加速了科学发现的进程。
+
+核心知识点：大数据分析、分布式计算等技术，让处理海量科研数据成为可能，为复杂科学问题的研究提供了强大支撑。
+
+开放获取期刊和预印本平台的兴起，让科研成果的传播更加迅速和广泛。科学家可以通过互联网发布研究成果，与全球同行交流讨论，促进知识的快速迭代和创新。
+
+公民科学项目让普通人也能参与科学研究，通过互联网收集数据、分析样本，为科学事业贡献力量。这种众包科研模式拓展了科学研究的边界。`,
+            
+            agriculture: `互联网技术正在推动传统农业向智慧农业转型。通过传感器、无人机、卫星遥感等技术，农民可以实时监测土壤湿度、作物生长状况和病虫害情况。
+
+核心知识点：精准农业利用大数据分析，实现精确施肥、灌溉和病虫害防治，既提高了产量，又保护了环境。
+
+农产品电商平台让农民能够直接对接消费者，减少中间环节，增加收入。消费者可以通过扫码追溯农产品的生产全过程，确保食品安全。
+
+农业物联网的应用，让温室大棚、养殖场实现了智能化管理。自动控温、自动喂料、智能监控等系统，大大降低了劳动强度，提高了生产效率。`,
+            
+            medical: `互联网与医疗的结合，正在改变传统的就医模式。远程医疗让偏远地区的患者也能享受到优质医疗资源，通过视频问诊、远程会诊等方式解决看病难的问题。
+
+核心知识点：电子健康档案实现了医疗信息的互联互通，患者在不同医院就诊时，医生可以快速了解病史，提高诊疗效率。
+
+预约挂号、在线缴费、报告查询等服务让就医流程更加便捷。健康管理APP可以实时监测心率、血压等健康指标，帮助人们更好地管理自己的健康。
+
+人工智能辅助诊断系统能够快速分析医学影像，辅助医生发现早期病变。互联网医院的建设，让常见病、慢性病的复诊可以在线完成，大大方便了患者。`
+        };
+
+        function switchChapter(chapter) {
+            stopAudio();
+            
+            document.querySelectorAll('.chapter').forEach(ch => {
+                ch.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            document.getElementById(`chapter-${chapter}`).classList.add('active');
+            document.querySelector(`[data-chapter="${chapter}"]`).classList.add('active');
+            
+            currentChapter = chapter;
+            
+            const contentArea = document.querySelector('.content-area');
+            contentArea.style.animation = 'none';
+            contentArea.offsetHeight;
+            contentArea.style.animation = 'fadeIn 0.5s ease';
+            
+            const videos = document.querySelectorAll('video');
+            videos.forEach(video => {
+                video.pause();
+                video.currentTime = 0;
+            });
+        }
+
+        function toggleAudio(chapter) {
+            const btn = document.getElementById(`audio-btn-${chapter}`);
+            const status = document.getElementById(`audio-status-${chapter}`);
+            
+            if (isPlaying && currentChapter === chapter) {
+                stopAudio();
+            } else {
+                if (isPlaying) {
+                    stopAudio();
+                }
+                playAudio(chapter);
+            }
+        }
+
+        function playAudio(chapter) {
+            const btn = document.getElementById(`audio-btn-${chapter}`);
+            const status = document.getElementById(`audio-status-${chapter}`);
+            
+            if (!speechSynthesis) {
+                alert('您的浏览器不支持语音合成功能');
+                return;
+            }
+            
+            currentUtterance = new SpeechSynthesisUtterance(chapterTexts[chapter]);
+            currentUtterance.lang = 'zh-CN';
+            currentUtterance.rate = 0.9;
+            currentUtterance.pitch = 1;
+            
+            currentUtterance.onstart = function() {
+                isPlaying = true;
+                btn.innerHTML = '⏸';
+                btn.classList.add('playing');
+                status.textContent = '正在播放...';
+            };
+            
+            currentUtterance.onend = function() {
+                resetAudioButton(chapter);
+            };
+            
+            currentUtterance.onerror = function() {
+                resetAudioButton(chapter);
+                status.textContent = '播放出错，请重试';
+            };
+            
+            speechSynthesis.speak(currentUtterance);
+        }
+
+        function stopAudio() {
+            if (speechSynthesis) {
+                speechSynthesis.cancel();
+            }
+            
+            document.querySelectorAll('.audio-btn').forEach(btn => {
+                btn.innerHTML = '▶';
+                btn.classList.remove('playing');
+            });
+            
+            document.querySelectorAll('.audio-status').forEach(status => {
+                status.textContent = '点击播放音频讲解';
+            });
+            
+            isPlaying = false;
+            currentUtterance = null;
+        }
+
+        function resetAudioButton(chapter) {
+            const btn = document.getElementById(`audio-btn-${chapter}`);
+            const status = document.getElementById(`audio-status-${chapter}`);
+            
+            btn.innerHTML = '▶';
+            btn.classList.remove('playing');
+            status.textContent = '播放完毕';
+            isPlaying = false;
+        }
+
+        function openImageModal(imgSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            modalImg.src = imgSrc;
+            modal.classList.add('active');
+        }
+
+        function closeImageModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('active');
+        }
+
+        document.getElementById('imageModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeImageModal();
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeImageModal();
+            }
+        });
+
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loadingOverlay').classList.add('hidden');
+            }, 500);
+        });
+
+        window.addEventListener('beforeunload', function() {
+            if (speechSynthesis) {
+                speechSynthesis.cancel();
+            }
+        });
+    </script>
+</body>
+</html>
