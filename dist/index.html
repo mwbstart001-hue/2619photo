@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>互联网影响新体验 - 信息科技课程</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@4.2.2/dist/tailwind.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="text-white">
+    <!-- 头部导航 -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-opacity-90 backdrop-blur-md" style="background: rgba(10, 14, 39, 0.95);">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <span class="text-3xl">🌐</span>
+                    <div>
+                        <h1 class="text-xl font-bold glow-text" style="color: var(--color-primary);">互联网影响新体验</h1>
+                        <p class="text-xs text-gray-400">信息科技课程</p>
+                    </div>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    
+                        <a href="#industry" class="nav-item text-sm text-gray-300 hover:text-white transition-colors py-2" data-chapter="industry">
+                            🏭 工业
+                        </a>
+                    
+                        <a href="#transport" class="nav-item text-sm text-gray-300 hover:text-white transition-colors py-2" data-chapter="transport">
+                            🚗 交通
+                        </a>
+                    
+                        <a href="#education" class="nav-item text-sm text-gray-300 hover:text-white transition-colors py-2" data-chapter="education">
+                            🎓 教育
+                        </a>
+                    
+                        <a href="#research" class="nav-item text-sm text-gray-300 hover:text-white transition-colors py-2" data-chapter="research">
+                            🔬 科研
+                        </a>
+                    
+                        <a href="#agriculture" class="nav-item text-sm text-gray-300 hover:text-white transition-colors py-2" data-chapter="agriculture">
+                            🌾 农业
+                        </a>
+                    
+                        <a href="#medical" class="nav-item text-sm text-gray-300 hover:text-white transition-colors py-2" data-chapter="medical">
+                            🏥 医疗
+                        </a>
+                    
+                </nav>
+                <button id="mobileMenuBtn" class="md:hidden text-2xl" style="color: var(--color-primary);">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 移动端菜单 -->
+    <div id="mobileMenu" class="fixed inset-0 z-40 hidden" style="background: rgba(10, 14, 39, 0.98);">
+        <div class="container mx-auto px-4 py-20">
+            <nav class="flex flex-col space-y-4">
+                
+                    <a href="#industry" class="mobile-nav-item text-lg text-gray-300 hover:text-white transition-colors py-3 px-4 rounded-lg" data-chapter="industry" style="background: rgba(0, 212, 255, 0.1);">
+                        🏭 互联网 + 工业
+                    </a>
+                
+                    <a href="#transport" class="mobile-nav-item text-lg text-gray-300 hover:text-white transition-colors py-3 px-4 rounded-lg" data-chapter="transport" style="background: rgba(0, 212, 255, 0.1);">
+                        🚗 互联网 + 交通
+                    </a>
+                
+                    <a href="#education" class="mobile-nav-item text-lg text-gray-300 hover:text-white transition-colors py-3 px-4 rounded-lg" data-chapter="education" style="background: rgba(0, 212, 255, 0.1);">
+                        🎓 互联网 + 教育
+                    </a>
+                
+                    <a href="#research" class="mobile-nav-item text-lg text-gray-300 hover:text-white transition-colors py-3 px-4 rounded-lg" data-chapter="research" style="background: rgba(0, 212, 255, 0.1);">
+                        🔬 互联网 + 科研
+                    </a>
+                
+                    <a href="#agriculture" class="mobile-nav-item text-lg text-gray-300 hover:text-white transition-colors py-3 px-4 rounded-lg" data-chapter="agriculture" style="background: rgba(0, 212, 255, 0.1);">
+                        🌾 互联网 + 农业
+                    </a>
+                
+                    <a href="#medical" class="mobile-nav-item text-lg text-gray-300 hover:text-white transition-colors py-3 px-4 rounded-lg" data-chapter="medical" style="background: rgba(0, 212, 255, 0.1);">
+                        🏥 互联网 + 医疗
+                    </a>
+                
+            </nav>
+        </div>
+    </div>
+
+    <!-- 主要内容区 -->
+    <main class="pt-24 pb-12">
+        <!-- 首页横幅 -->
+        <section id="home" class="container mx-auto px-4 mb-16">
+            <div class="text-center py-16">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6 glow-text" style="color: var(--color-primary);">
+                    互联网影响新体验
+                </h2>
+                <p class="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                    探索互联网如何改变世界的六大领域，开启你的科技学习之旅
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    
+                        <a href="#industry" class="chapter-jump-btn tech-card px-6 py-3 rounded-full transition-all" data-chapter="industry">
+                            🏭 互联网 + 工业
+                        </a>
+                    
+                        <a href="#transport" class="chapter-jump-btn tech-card px-6 py-3 rounded-full transition-all" data-chapter="transport">
+                            🚗 互联网 + 交通
+                        </a>
+                    
+                        <a href="#education" class="chapter-jump-btn tech-card px-6 py-3 rounded-full transition-all" data-chapter="education">
+                            🎓 互联网 + 教育
+                        </a>
+                    
+                        <a href="#research" class="chapter-jump-btn tech-card px-6 py-3 rounded-full transition-all" data-chapter="research">
+                            🔬 互联网 + 科研
+                        </a>
+                    
+                        <a href="#agriculture" class="chapter-jump-btn tech-card px-6 py-3 rounded-full transition-all" data-chapter="agriculture">
+                            🌾 互联网 + 农业
+                        </a>
+                    
+                        <a href="#medical" class="chapter-jump-btn tech-card px-6 py-3 rounded-full transition-all" data-chapter="medical">
+                            🏥 互联网 + 医疗
+                        </a>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- 章节内容 -->
+        
+            <section id="industry" class="chapter-section container mx-auto px-4 mb-20 opacity-0" data-index="0">
+                <div class="tech-card rounded-2xl p-8">
+                    <!-- 章节标题 -->
+                    <div class="flex items-center mb-8">
+                        <span class="text-5xl mr-4">🏭</span>
+                        <div>
+                            <h2 class="text-3xl md:text-4xl font-bold" style="color: var(--color-primary);">互联网 + 工业</h2>
+                            <p class="text-gray-400 mt-2">探索互联网技术如何变革传统工业生产模式</p>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- 左侧：视频区域 -->
+                        <div class="space-y-4">
+                            <div class="relative aspect-video rounded-xl overflow-hidden glow-border" style="background: #000;">
+                                <video 
+                                    id="video-industry" 
+                                    class="w-full h-full object-cover"
+                                    controls
+                                    preload="metadata"
+                                >
+                                    <source src="public/videos/industry.mp4" type="video/mp4">
+                                    您的浏览器不支持视频播放
+                                </video>
+                                <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50 video-placeholder">
+                                    <div class="text-center">
+                                        <span class="text-6xl mb-4 block">🎬</span>
+                                        <p class="text-gray-300">点击播放讲解视频</p>
+                                        <p class="text-sm text-gray-500 mt-2">（请放置视频文件：public/videos/industry.mp4）</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 语音播报控制 -->
+                            <div class="flex items-center space-x-4 p-4 rounded-xl" style="background: rgba(0, 212, 255, 0.1);">
+                                <button 
+                                    class="speech-btn flex items-center space-x-2 px-6 py-3 rounded-full transition-all hover:scale-105"
+                                    style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));"
+                                    data-chapter="industry"
+                                    data-text="同学们好！今天我们来学习互联网+工业。互联网加工业就是利用互联网技术来改造和升级传统的工业生产方式。比如，在智能工厂里，机器人可以24小时不间断工作，通过物联网传感器，我们可以实时监控生产线上的每一个环节。德国提出的工业4.0概念，中国的中国制造2025战略，都是在推动互联网与工业的深度融合。未来的工厂将会更加智能、更加高效！"
+                                >
+                                    <span class="text-xl">🔊</span>
+                                    <span>播放语音讲解</span>
+                                </button>
+                                <button 
+                                    class="speech-stop-btn hidden items-center space-x-2 px-6 py-3 rounded-full transition-all hover:scale-105"
+                                    style="background: rgba(255, 100, 100, 0.3); border: 1px solid #ff6464;"
+                                    data-chapter="industry"
+                                >
+                                    <span class="text-xl">⏹</span>
+                                    <span>停止播放</span>
+                                </button>
+                                <div class="speech-status text-sm text-gray-400 ml-4"></div>
+                            </div>
+                        </div>
+
+                        <!-- 右侧：内容区域 -->
+                        <div class="space-y-6">
+                            <!-- 介绍 -->
+                            <div>
+                                <h3 class="text-xl font-semibold mb-3 flex items-center" style="color: var(--color-accent);">
+                                    <span class="mr-2">📖</span> 内容介绍
+                                </h3>
+                                <p class="text-gray-300 leading-relaxed">
+                                    互联网+工业是指利用互联网技术和平台，实现工业生产的智能化、网络化和协同化。它正在深刻改变着传统制造业的面貌。
+                                </p>
+                            </div>
+
+                            <!-- 核心要点 -->
+                            <div>
+                                <h3 class="text-xl font-semibold mb-3 flex items-center" style="color: var(--color-accent);">
+                                    <span class="mr-2">💡</span> 核心要点
+                                </h3>
+                                <ul class="space-y-2">
+                                    
+                                        <li class="flex items-start p-3 rounded-lg transition-all hover:translate-x-2" style="background: rgba(0, 212, 255, 0.05);">
+                                            <span class="mr-3 text-lg" style="color: var(--color-primary);">▸</span>
+                                            <span class="text-gray-300">智能制造与工业4.0</span>
+                                        </li>
+                                    
+                                        <li class="flex items-start p-3 rounded-lg transition-all hover:translate-x-2" style="background: rgba(0, 212, 255, 0.05);">
+                                            <span class="mr-3 text-lg" style="color: var(--color-primary);">▸</span>
+                                            <span class="text-gray-300">工业物联网（IIoT）</span>
+                                        </li>
+                                    
+                                        <li class="flex items-start p-3 rounded-lg transition-all hover:translate-x-2" style="background: rgba(0, 212, 255, 0.05);">
+                                            <span class="mr-3 text-lg" style="color: var(--color-primary);">▸</span>
+                                            <span class="text-gray-300">数字化双胞胎技术</span>
+                                        </li>
+                                    
+                                        <li class="flex items-start p-3 rounded-lg transition-all hover:translate-x-2" style="background: rgba(0, 212, 255, 0.05);">
+                                            <span class="mr-3 text-lg" style="color: var(--color-primary);">▸</span>
+                                            <span class="text-gray-300"> predictive maintenance（预测性维护）</span>
+                                        </li>
+                                    
+                                </ul>
+                            </div>
+
+                            <!-- 实际应用 -->
+                            <div>
+                                <h3 class="text-xl font-semibold mb-3 flex items-center" style="color: var(--color-accent);">
+                                    <span class="mr-2">🌍</span> 实际应用
+                                </h3>
+                                <div class="flex flex-wrap gap-2">
+                                    
+                                        <span class="px-4 py-2 rounded-full text-sm" style="background: rgba(0, 255, 136, 0.15); color: var(--color-accent); border: 1px solid rgba(0, 255, 136, 0.3);">
+                                            智能工厂中的机器人协作
+                                        </span>
+                                    
+                                        <span class="px-4 py-2 rounded-full text-sm" style="background: rgba(0, 255, 136, 0.15); color: var(--color-accent); border: 1px solid rgba(0, 255, 136, 0.3);">
+                                            基于云端的生产监控系统
+                                        </span>
+                                    
+                                        <span class="px-4 py-2 rounded-full text-sm" style="background: rgba(0, 255, 136, 0.15); color: var(--color-accent); border: 1px solid rgba(0, 255, 136, 0.3);">
+                                            3D打印与个性化定制生产
+                                        </span>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        
+            <section id="transport" class="chapter-section container mx-auto px-4 mb-20 opacity-0" data-index="1">
+                <div class="tech-card rounded-2xl p-8">
+                    <!-- 章节标题 -->
+                    <div class="flex items-center mb-8">
+                        <span class="text-5xl mr-4">🚗</span>
+                        <div>
+                            <h2 class="text-3xl md:text-4xl font-bold" style="color: var(--color-primary);">互联网 + 交通</h2>
+                            <p class="text-gray-400 mt-2">了解智能交通如何让出行更便捷、更安全</p>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- 左侧：视频区域 -->
+                        <div class="space-y-4">
+                            <div class="relative aspect-video rounded-xl overflow-hidden glow-border" style="background: #000;">
+                                <video 
+                                    id="video-transport" 
+                                    class="w-full h-full object-cover"
+                                    controls
+                                    preload="metadata"
+                                >
+                                    <source src="public/videos/transport.mp4" type="video/mp4">
+                                    您的浏览器不支持视频播放
+                                </video>
+                                <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50 video-placeholder">
+                                    <div class="text-center">
+                                        <span class="text-6xl mb-4 block">🎬</span>
+                                        <p class="text-gray-300">点击播放讲解视频</p>
+                                        <p class="text-sm text-gray-500 mt-2">（请放置视频文件：public/videos/transport.mp4）</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 语音播报控制 -->
+                            <div class="flex items-center space-x-4 p-4 rounded-xl" style="background: rgba(0, 212, 255, 0.1);">
+                                <button 
+                                    class="speech-btn flex items-center space-x-2 px-6 py-3 rounded-full transition-all hover:scale-105"
+                                    style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));"
+                                    data-chapter="transport"
+                                    data-text="欢迎来到互联网+交通的课堂。交通与我们每个人的生活息息相关。以前我们出门可能要在路边等很久才能打到车，现在拿出手机，网约车几分钟就能到你面前。导航软件可以实时告诉你哪条路最畅通，哪里发生了交通事故。未来，自动驾驶汽车可能会成为主流，到那个时候，我们的出行将会更加安全和便捷！"
+                                >
+                                    <span class="text-xl">🔊</span>
+                                    <span>播放语音讲解</span>
+                                </button>
+                                <button 
+                                    class="speech-stop-btn hidden items-center space-x-2 px-6 py-3 rounded-full transition-all hover:scale-105"
+                                    style="background: rgba(255, 100, 100, 0.3); border: 1px solid #ff6464;"
+                                    data-chapter="transport"
+                                >
+                                    <span class="text-xl">⏹</span>
+                                    <span>停止播放</span>
+                                </button>
+                                <div class="speech-status text-sm text-gray-400 ml-4"></div>
+                            </div>
+                        </div>
+
+                        <!-- 右侧：内容区域 -->
+                        <div class="space-y-6">
+                            <!-- 介绍 -->
+                            <div>
+                                <h3 class="text-xl font-semibold mb-3 flex items-center" style="color: var(--color-accent);">
+                                    <span class="mr-2">📖</span> 内容介绍
+                                </h3>
+                                <p class="text-gray-300 leading-relaxed">
+                                    互联网+交通正在重塑我们的出行方式，从共享单车到无人驾驶，技术创新让交通变得更加智能和便捷。
+                                </p>
+                            </div>
+
+                            <!-- 核心要点 -->
+                            <div>
+                                <h3 class="text-xl font-semibold mb-3 flex items-center" style="color: var(--color-accent);">
+                                    <span class="mr-2">💡</span> 核心要点
+                                </h3>
+                                <ul class="space-y-2">
+                                    
+                                        <li class="flex items-start p-3 rounded-lg transition-all hover:translate-x-2" style="background: rgba(0, 212, 255, 0.05);">
+                                            <span class="mr-3 text-lg" style="color: var(--color-primary);">▸</span>
+                                            <span class="text-gray-300">智能导航与实时路况</span>
+                                        </li>
+                                    
+                                        <li class="flex items-start p-3 rounded-lg transition-all hover:translate-x-2" style="background: rgba(0, 212, 255, 0.05);">
+                                            <span class="mr-3 text-lg" style="color: var(--color-primary);">▸</span>
+                                            <span class="text-gray-300">共享出行新模式</span>
+                                        </li>
+                                    
+                                        <li class="flex items-start p-3 rounded-lg transition-all hover:translate-x-2" style="background: rgba(0, 212, 255, 0.05);">
+                                            <span class="mr-3 text-lg" style="color: var(--color-primary);">▸</span>
+                                            <span class="text-gray-300">自动驾驶技术</span>
+                                        </li>
+                                    
+                                        <li class="flex items-start p-3 rounded-lg transition-all hover:translate-x-2" style="background: rgba(0, 212, 255, 0.05);">
+                                            <span class="mr-3 text-lg" style="color: var(--color-primary);">▸</span>
+                                            <span class="text-gray-300">智慧停车解决方案</span>
+                                        </li>
+                                    
+                                </ul>
+                            </div>
+
+                            <!-- 实际应用 -->
+                            <div>
+                                <h3 class="text-xl font-semibold mb-3 flex items-center" style="color: var(--color-accent);">
+                                    <span class="mr-2">🌍</span> 实际应用
+                                </h3>
+                                <div class="flex flex-wrap gap-2">
+                                    
+                                        <span class="px-4 py-2 rounded-full text-sm" style="background: rgba(0, 255, 136, 0.15); color: var(--color-accent); border: 1px solid rgba(0, 255, 136, 0.3);">
+                                            滴滴出行等网约车平台
+                                        </span>
+                                    
+                                        <span class="px-4 py-2 rounded-full text-sm" style="background: rgba(0, 255, 136, 0.15); color: var(--color-accent); border: 1px solid rgba(0, 255, 136, 0.3);">
+                                            高德/百度地图实时导航
+                                        </span>
+                                    
+                                        <span class="px-4 py-2 rounded-full text-sm" style="background: rgba(0, 255, 136, 0.15); color: var(--color-accent); border: 1px solid rgba(0, 255, 136, 0.3);">
+                                            特斯拉自动驾驶功能
+                                        </span>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        
+            <section id="education" class="chapter-section container mx-auto px-4 mb-20 opacity-0" data-index="2">
+                <div class="tech-card rounded-2xl p-8">
+                    <!-- 章节标题 -->
+                    <div class="flex items-center mb-8">
+                        <span class="text-5xl mr-4">🎓</span>
+                        <div>
+                            <h2 class="text-3xl md:text-4xl font-bold" style="color: var(--color-primary);">互联网 + 教育</h2>
+                            <p class="text-gray-400 mt-2">体验在线教育带来的学习革命</p>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- 左侧：视频区域 -->
+                        <div class="space-y-4">
+                            <div class="relative aspect-video rounded-xl overflow-hidden glow-border" style="background: #000;">
+                                <video 
+                                    id="video-education" 
+                                    class="w-full h-full object-cover"
+                                    controls
+                                    preload="metadata"
+                                >
+                                    <source src="public/videos/education.mp4" type="video/mp4">
+                                    您的浏览器不支持视频播放
+                                </video>
+                                <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50 video-placeholder">
+                                    <div class="text-center">
+                                        <span class="text-6xl mb-4 block">🎬</span>
+                                        <p class="text-gray-300">点击播放讲解视频</p>
+                                        <p class="text-sm text-gray-500 mt-2">（请放置视频文件：public/videos/education.mp4）</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 语音播报控制 -->
+                            <div class="flex items-center space-x-4 p-4 rounded-xl" style="background: rgba(0, 212, 255, 0.1);">
+                                <button 
+                                    class="speech-btn flex items-center space-x-2 px-6 py-3 rounded-full transition-all hover:scale-105"
+                                    style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));"
+                                    data-chapter="education"
+                                    data-text="同学们，互联网加教育正在改变我们的学习方式。在过去，学习知识主要依靠老师在课堂上的讲解。现在，我们可以通过互联网学习世界各地名校的课程。疫情期间，在线课堂成为了主要的教学方式。AI智能辅导系统可以根据每个同学的学习情况提供个性化的学习建议。互联网让学习变得更加灵活和高效！"
+                                >
+                                    <span class="text-xl">🔊</span>
+                                    <span>播放语音讲解</span>
+                                </button>
+                                <button 
+                                    class="speech-stop-btn hidden items-center space-x-2 px-6 py-3 rounded-full transition-all hover:scale-105"
+                                    style="background: rgba(255, 100, 100, 0.3); border: 1px solid #ff6464;"
+                                    data-chapter="education"
+                                >
+                                    <span class="text-xl">⏹</span>
+                                    <span>停止播放</span>
+                                </button>
+                                <div class="speech-status text-sm text-gray-400 ml-4"></div>
+                            </div>
+                        </div>
+
+                        <!-- 右侧：内容区域 -->
+                        <div class="space-y-6">
+                            <!-- 介绍 -->
+                            <div>
+                                <h3 class="text-xl font-semibold mb-3 flex items-center" style="color: var(--color-accent);">
+                                    <span class="mr-2">📖</span> 内容介绍
+                                </h3>
+                                <p class="text-gray-300 leading-relaxed">
+                                    互联网+教育打破了传统教育的时空限制，让优质教育资源能够惠及更多人，实现了随时随地的个性化学习。
+                                </p>
+                            </div>
+
+                            <!-- 核心要点 -->
+                            <div>
+                                <h3 class="text-xl font-semibold mb-3 flex items-center" style="color: var(--color-accent);">
+                                    <span class="mr-2">💡</span> 核心要点
+                                </h3>
+                                <ul class="space-y-2">
+                                    
+                                        <li class="flex items-start p-3 rounded-lg transition-all hover:translate-x-2" style="background: rgba(0, 212, 255, 0.05);">
+                                            <span class="mr-3 text-lg" style="color: var(--color-primary);">▸</span>
+                                            <span class="text-gray-300">在线学习平台</span>
+                                        </li>
+                                    
+                                        <li class="flex items-start p-3 rounded-lg transition-all hover:translate-x-2" style="background: rgba(0, 212, 255, 0.05);">
+                                            <span class="mr-3 text-lg" style="color: var(--color-primary);">▸</span>
+                                            <span class="text-gray-300">直播课堂与互动</span>
+                                        </li>
+                                    
+                                        <li class="flex items-start p-3 rounded-lg transition-all hover:translate-x-2" style="background: rgba(0, 212, 255, 0.05);">
+                                            <span class="mr-3 text-lg" style="color: var(--color-primary);">▸</span>
+                                            <span class="text-gray-300">AI个性化辅导</span>
+                                        </li>
+                                    
+                                        <li class="flex items-start p-3 rounded-lg transition-all hover:translate-x-2" style="background: rgba(0, 212, 255, 0.05);">
+                                            <span class="mr-3 text-lg" style="color: var(--color-primary);">▸</span>
+                                            <span class="text-gray-300">虚拟仿真实验</span>
+                                        </li>
+                                    
+                                </ul>
+                            </div>
+
+                            <!-- 实际应用 -->
+                            <div>
+                                <h3 class="text-xl font-semibold mb-3 flex items-center" style="color: var(--color-accent);">
+                                    <span class="mr-2">🌍</span> 实际应用
+                                </h3>
+                                <div class="flex flex-wrap gap-2">
+                                    
+                                        <span class="px-4 py-2 rounded-full text-sm" style="background: rgba(0, 255, 136, 0.15); color: var(--color-accent); border: 1px solid rgba(0, 255, 136, 0.3);">
+                                            慕课（MOOC）平台
+                                        </span>
+                                    
+                                        <span class="px-4 py-2 rounded-full text-sm" style="background: rgba(0, 255, 136, 0.15); color: var(--color-accent); border: 1px solid rgba(0, 255, 136, 0.3);">
+                                            钉钉/腾讯会议直播教学
+                                        </span>
+                                    
+                                        <span class="px-4 py-2 rounded-full text-sm" style="background: rgba(0, 255, 136, 0.15); color: var(--color-accent); border: 1px solid rgba(0, 255, 136, 0.3);">
+                                            智适应学习系统
+                                        </span>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        
+            <section id="research" class="chapter-section container mx-auto px-4 mb-20 opacity-0" data-index="3">
+                <div class="tech-card rounded-2xl p-8">
+                    <!-- 章节标题 -->
+                    <div class="flex items-center mb-8">
+                        <span class="text-5xl mr-4">🔬</span>
+                        <div>
+                            <h2 class="text-3xl md:text-4xl font-bold" style="color: var(--color-primary);">互联网 + 科研</h2>
+                            <p class="text-gray-400 mt-2">认识互联网如何加速科学研究与创新</p>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- 左侧：视频区域 -->
+                        <div class="space-y-4">
+                            <div class="relative aspect-video rounded-xl overflow-hidden glow-border" style="background: #000;">
+                                <video 
+                                    id="video-research" 
+                                    class="w-full h-full object-cover"
+                                    controls
+                                    preload="metadata"
+                                >
+                                    <source src="public/videos/research.mp4" type="video/mp4">
+                                    您的浏览器不支持视频播放
+                                </video>
+                                <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50 video-placeholder">
+                                    <div class="text-center">
+                                        <span class="text-6xl mb-4 block">🎬</span>
+                                        <p class="text-gray-300">点击播放讲解视频</p>
+                                        <p class="text-sm text-gray-500 mt-2">（请放置视频文件：public/videos/research.mp4）</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 语音播报控制 -->
+                            <div class="flex items-center space-x-4 p-4 rounded-xl" style="background: rgba(0, 212, 255, 0.1);">
+                                <button 
+                                    class="speech-btn flex items-center space-x-2 px-6 py-3 rounded-full transition-all hover:scale-105"
+                                    style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));"
+                                    data-chapter="research"
+                                    data-text="今天我们来探讨互联网加科研。在科学研究领域，互联网发挥着越来越重要的作用。世界各地的科学家可以通过互联网实时协作，共同攻克科学难题。科研数据的开放共享让研究成果能够更快地转化。比如在新冠疫情期间，全球科学家通过互联网共享病毒基因序列数据，大大加速了疫苗的研发进程。互联网正在让科学研究变得更加高效！"
+                                >
+                                    <span class="text-xl">🔊</span>
+                                    <span>播放语音讲解</span>
+                                </button>
+                                <button 
+                                    class="speech-stop-btn hidden items-center space-x-2 px-6 py-3 rounded-full transition-all hover:scale-105"
+                                    style="background: rgba(255, 100, 100, 0.3); border: 1px solid #ff6464;"
+                                    data-chapter="research"
+                                >
+                                    <span class="text-xl">⏹</span>
+                                    <span>停止播放</span>
+                                </button>
+                                <div class="speech-status text-sm text-gray-400 ml-4"></div>
+                            </div>
+                        </div>
+
+                        <!-- 右侧：内容区域 -->
+                        <div class="space-y-6">
+                            <!-- 介绍 -->
+                            <div>
+                                <h3 class="text-xl font-semibold mb-3 flex items-center" style="color: var(--color-accent);">
+                                    <span class="mr-2">📖</span> 内容介绍
+                                </h3>
+                                <p class="text-gray-300 leading-relaxed">
+                                    互联网+科研加速了全球科研合作，推动了科研数据的开放共享，让科学研究进入了大数据时代。
+                                </p>
+                            </div>
+
+                            <!-- 核心要点 -->
+                            <div>
+                                <h3 class="text-xl font-semibold mb-3 flex items-center" style="color: var(--color-accent);">
+                                    <span class="mr-2">💡</span> 核心要点
+                                </h3>
+                                <ul class="space-y-2">
+                                    
+                                        <li class="flex items-start p-3 rounded-lg transition-all hover:translate-x-2" style="background: rgba(0, 212, 255, 0.05);">
+                                            <span class="mr-3 text-lg" style="color: var(--color-primary);">▸</span>
+                                            <span class="text-gray-300">科研数据开放共享</span>
+                                        </li>
+                                    
+                                        <li class="flex items-start p-3 rounded-lg transition-all hover:translate-x-2" style="background: rgba(0, 212, 255, 0.05);">
+                                            <span class="mr-3 text-lg" style="color: var(--color-primary);">▸</span>
+                                            <span class="text-gray-300">全球科学家在线协作</span>
+                                        </li>
+                                    
+                                        <li class="flex items-start p-3 rounded-lg transition-all hover:translate-x-2" style="background: rgba(0, 212, 255, 0.05);">
+                                            <span class="mr-3 text-lg" style="color: var(--color-primary);">▸</span>
+                                            <span class="text-gray-300">大数据分析与挖掘</span>
+                                        </li>
+                                    
+                                        <li class="flex items-start p-3 rounded-lg transition-all hover:translate-x-2" style="background: rgba(0, 212, 255, 0.05);">
+                                            <span class="mr-3 text-lg" style="color: var(--color-primary);">▸</span>
+                                            <span class="text-gray-300">云计算与科学计算</span>
+                                        </li>
+                                    
+                                </ul>
+                            </div>
+
+                            <!-- 实际应用 -->
+                            <div>
+                                <h3 class="text-xl font-semibold mb-3 flex items-center" style="color: var(--color-accent);">
+                                    <span class="mr-2">🌍</span> 实际应用
+                                </h3>
+                                <div class="flex flex-wrap gap-2">
+                                    
+                                        <span class="px-4 py-2 rounded-full text-sm" style="background: rgba(0, 255, 136, 0.15); color: var(--color-accent); border: 1px solid rgba(0, 255, 136, 0.3);">
+                                            人类基因组计划数据共享
+                                        </span>
+                                    
+                                        <span class="px-4 py-2 rounded-full text-sm" style="background: rgba(0, 255, 136, 0.15); color: var(--color-accent); border: 1px solid rgba(0, 255, 136, 0.3);">
+                                            COVID-19科研数据平台
+                                        </span>
+                                    
+                                        <span class="px-4 py-2 rounded-full text-sm" style="background: rgba(0, 255, 136, 0.15); color: var(--color-accent); border: 1px solid rgba(0, 255, 136, 0.3);">
+                                            中国天眼FAST数据开放
+                                        </span>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        
+            <section id="agriculture" class="chapter-section container mx-auto px-4 mb-20 opacity-0" data-index="4">
+                <div class="tech-card rounded-2xl p-8">
+                    <!-- 章节标题 -->
+                    <div class="flex items-center mb-8">
+                        <span class="text-5xl mr-4">🌾</span>
+                        <div>
+                            <h2 class="text-3xl md:text-4xl font-bold" style="color: var(--color-primary);">互联网 + 农业</h2>
+                            <p class="text-gray-400 mt-2">探索数字农业如何保障粮食安全</p>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- 左侧：视频区域 -->
+                        <div class="space-y-4">
+                            <div class="relative aspect-video rounded-xl overflow-hidden glow-border" style="background: #000;">
+                                <video 
+                                    id="video-agriculture" 
+                                    class="w-full h-full object-cover"
+                                    controls
+                                    preload="metadata"
+                                >
+                                    <source src="public/videos/agriculture.mp4" type="video/mp4">
+                                    您的浏览器不支持视频播放
+                                </video>
+                                <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50 video-placeholder">
+                                    <div class="text-center">
+                                        <span class="text-6xl mb-4 block">🎬</span>
+                                        <p class="text-gray-300">点击播放讲解视频</p>
+                                        <p class="text-sm text-gray-500 mt-2">（请放置视频文件：public/videos/agriculture.mp4）</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 语音播报控制 -->
+                            <div class="flex items-center space-x-4 p-4 rounded-xl" style="background: rgba(0, 212, 255, 0.1);">
+                                <button 
+                                    class="speech-btn flex items-center space-x-2 px-6 py-3 rounded-full transition-all hover:scale-105"
+                                    style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));"
+                                    data-chapter="agriculture"
+                                    data-text="同学们，民以食为天，农业是国民经济的基础。互联网加农业正在让传统农业焕发出新的活力。农民伯伯可以用无人机喷洒农药，用传感器监测土壤的湿度和肥力。通过电商平台，农产品可以直接从田间送到消费者的餐桌上。智慧大棚可以自动调节温度、湿度和光照。这些技术的应用让农业生产变得更加科学和高效！"
+                                >
+                                    <span class="text-xl">🔊</span>
+                                    <span>播放语音讲解</span>
+                                </button>
+                                <button 
+                                    class="speech-stop-btn hidden items-center space-x-2 px-6 py-3 rounded-full transition-all hover:scale-105"
+                                    style="background: rgba(255, 100, 100, 0.3); border: 1px solid #ff6464;"
+                                    data-chapter="agriculture"
+                                >
+                                    <span class="text-xl">⏹</span>
+                                    <span>停止播放</span>
+                                </button>
+                                <div class="speech-status text-sm text-gray-400 ml-4"></div>
+                            </div>
+                        </div>
+
+                        <!-- 右侧：内容区域 -->
+                        <div class="space-y-6">
+                            <!-- 介绍 -->
+                            <div>
+                                <h3 class="text-xl font-semibold mb-3 flex items-center" style="color: var(--color-accent);">
+                                    <span class="mr-2">📖</span> 内容介绍
+                                </h3>
+                                <p class="text-gray-300 leading-relaxed">
+                                    互联网+农业正在推动传统农业向精准农业、智慧农业转型，用科技手段保障粮食安全，提高农业生产效率。
+                                </p>
+                            </div>
+
+                            <!-- 核心要点 -->
+                            <div>
+                                <h3 class="text-xl font-semibold mb-3 flex items-center" style="color: var(--color-accent);">
+                                    <span class="mr-2">💡</span> 核心要点
+                                </h3>
+                                <ul class="space-y-2">
+                                    
+                                        <li class="flex items-start p-3 rounded-lg transition-all hover:translate-x-2" style="background: rgba(0, 212, 255, 0.05);">
+                                            <span class="mr-3 text-lg" style="color: var(--color-primary);">▸</span>
+                                            <span class="text-gray-300">精准农业与智慧农场</span>
+                                        </li>
+                                    
+                                        <li class="flex items-start p-3 rounded-lg transition-all hover:translate-x-2" style="background: rgba(0, 212, 255, 0.05);">
+                                            <span class="mr-3 text-lg" style="color: var(--color-primary);">▸</span>
+                                            <span class="text-gray-300">农产品电商销售</span>
+                                        </li>
+                                    
+                                        <li class="flex items-start p-3 rounded-lg transition-all hover:translate-x-2" style="background: rgba(0, 212, 255, 0.05);">
+                                            <span class="mr-3 text-lg" style="color: var(--color-primary);">▸</span>
+                                            <span class="text-gray-300">农业物联网监测</span>
+                                        </li>
+                                    
+                                        <li class="flex items-start p-3 rounded-lg transition-all hover:translate-x-2" style="background: rgba(0, 212, 255, 0.05);">
+                                            <span class="mr-3 text-lg" style="color: var(--color-primary);">▸</span>
+                                            <span class="text-gray-300">溯源系统与食品安全</span>
+                                        </li>
+                                    
+                                </ul>
+                            </div>
+
+                            <!-- 实际应用 -->
+                            <div>
+                                <h3 class="text-xl font-semibold mb-3 flex items-center" style="color: var(--color-accent);">
+                                    <span class="mr-2">🌍</span> 实际应用
+                                </h3>
+                                <div class="flex flex-wrap gap-2">
+                                    
+                                        <span class="px-4 py-2 rounded-full text-sm" style="background: rgba(0, 255, 136, 0.15); color: var(--color-accent); border: 1px solid rgba(0, 255, 136, 0.3);">
+                                            无人机喷洒农药
+                                        </span>
+                                    
+                                        <span class="px-4 py-2 rounded-full text-sm" style="background: rgba(0, 255, 136, 0.15); color: var(--color-accent); border: 1px solid rgba(0, 255, 136, 0.3);">
+                                            拼多多助农直播
+                                        </span>
+                                    
+                                        <span class="px-4 py-2 rounded-full text-sm" style="background: rgba(0, 255, 136, 0.15); color: var(--color-accent); border: 1px solid rgba(0, 255, 136, 0.3);">
+                                            智能温室控制系统
+                                        </span>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        
+            <section id="medical" class="chapter-section container mx-auto px-4 mb-20 opacity-0" data-index="5">
+                <div class="tech-card rounded-2xl p-8">
+                    <!-- 章节标题 -->
+                    <div class="flex items-center mb-8">
+                        <span class="text-5xl mr-4">🏥</span>
+                        <div>
+                            <h2 class="text-3xl md:text-4xl font-bold" style="color: var(--color-primary);">互联网 + 医疗</h2>
+                            <p class="text-gray-400 mt-2">学习智慧医疗如何守护我们的健康</p>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- 左侧：视频区域 -->
+                        <div class="space-y-4">
+                            <div class="relative aspect-video rounded-xl overflow-hidden glow-border" style="background: #000;">
+                                <video 
+                                    id="video-medical" 
+                                    class="w-full h-full object-cover"
+                                    controls
+                                    preload="metadata"
+                                >
+                                    <source src="public/videos/medical.mp4" type="video/mp4">
+                                    您的浏览器不支持视频播放
+                                </video>
+                                <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50 video-placeholder">
+                                    <div class="text-center">
+                                        <span class="text-6xl mb-4 block">🎬</span>
+                                        <p class="text-gray-300">点击播放讲解视频</p>
+                                        <p class="text-sm text-gray-500 mt-2">（请放置视频文件：public/videos/medical.mp4）</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 语音播报控制 -->
+                            <div class="flex items-center space-x-4 p-4 rounded-xl" style="background: rgba(0, 212, 255, 0.1);">
+                                <button 
+                                    class="speech-btn flex items-center space-x-2 px-6 py-3 rounded-full transition-all hover:scale-105"
+                                    style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));"
+                                    data-chapter="medical"
+                                    data-text="最后我们来学习互联网加医疗。健康是我们每个人最宝贵的财富。在过去，如果身体不舒服，我们需要亲自去医院排队挂号。现在，通过在线问诊平台，我们可以足不出户就能咨询医生。AI人工智能可以帮助医生更准确地诊断疾病。电子病历让我们的就医记录可以在不同医院之间共享。互联网正在让医疗服务变得更加便捷和高效！"
+                                >
+                                    <span class="text-xl">🔊</span>
+                                    <span>播放语音讲解</span>
+                                </button>
+                                <button 
+                                    class="speech-stop-btn hidden items-center space-x-2 px-6 py-3 rounded-full transition-all hover:scale-105"
+                                    style="background: rgba(255, 100, 100, 0.3); border: 1px solid #ff6464;"
+                                    data-chapter="medical"
+                                >
+                                    <span class="text-xl">⏹</span>
+                                    <span>停止播放</span>
+                                </button>
+                                <div class="speech-status text-sm text-gray-400 ml-4"></div>
+                            </div>
+                        </div>
+
+                        <!-- 右侧：内容区域 -->
+                        <div class="space-y-6">
+                            <!-- 介绍 -->
+                            <div>
+                                <h3 class="text-xl font-semibold mb-3 flex items-center" style="color: var(--color-accent);">
+                                    <span class="mr-2">📖</span> 内容介绍
+                                </h3>
+                                <p class="text-gray-300 leading-relaxed">
+                                    互联网+医疗正在 revolutionize 医疗健康领域，让优质医疗资源下沉，让患者享受到更便捷的医疗服务。
+                                </p>
+                            </div>
+
+                            <!-- 核心要点 -->
+                            <div>
+                                <h3 class="text-xl font-semibold mb-3 flex items-center" style="color: var(--color-accent);">
+                                    <span class="mr-2">💡</span> 核心要点
+                                </h3>
+                                <ul class="space-y-2">
+                                    
+                                        <li class="flex items-start p-3 rounded-lg transition-all hover:translate-x-2" style="background: rgba(0, 212, 255, 0.05);">
+                                            <span class="mr-3 text-lg" style="color: var(--color-primary);">▸</span>
+                                            <span class="text-gray-300">在线问诊与远程会诊</span>
+                                        </li>
+                                    
+                                        <li class="flex items-start p-3 rounded-lg transition-all hover:translate-x-2" style="background: rgba(0, 212, 255, 0.05);">
+                                            <span class="mr-3 text-lg" style="color: var(--color-primary);">▸</span>
+                                            <span class="text-gray-300">电子病历与健康档案</span>
+                                        </li>
+                                    
+                                        <li class="flex items-start p-3 rounded-lg transition-all hover:translate-x-2" style="background: rgba(0, 212, 255, 0.05);">
+                                            <span class="mr-3 text-lg" style="color: var(--color-primary);">▸</span>
+                                            <span class="text-gray-300">AI辅助诊断</span>
+                                        </li>
+                                    
+                                        <li class="flex items-start p-3 rounded-lg transition-all hover:translate-x-2" style="background: rgba(0, 212, 255, 0.05);">
+                                            <span class="mr-3 text-lg" style="color: var(--color-primary);">▸</span>
+                                            <span class="text-gray-300">互联网药品销售</span>
+                                        </li>
+                                    
+                                </ul>
+                            </div>
+
+                            <!-- 实际应用 -->
+                            <div>
+                                <h3 class="text-xl font-semibold mb-3 flex items-center" style="color: var(--color-accent);">
+                                    <span class="mr-2">🌍</span> 实际应用
+                                </h3>
+                                <div class="flex flex-wrap gap-2">
+                                    
+                                        <span class="px-4 py-2 rounded-full text-sm" style="background: rgba(0, 255, 136, 0.15); color: var(--color-accent); border: 1px solid rgba(0, 255, 136, 0.3);">
+                                            好大夫在线问诊平台
+                                        </span>
+                                    
+                                        <span class="px-4 py-2 rounded-full text-sm" style="background: rgba(0, 255, 136, 0.15); color: var(--color-accent); border: 1px solid rgba(0, 255, 136, 0.3);">
+                                            腾讯觅影AI医学影像
+                                        </span>
+                                    
+                                        <span class="px-4 py-2 rounded-full text-sm" style="background: rgba(0, 255, 136, 0.15); color: var(--color-accent); border: 1px solid rgba(0, 255, 136, 0.3);">
+                                            阿里健康医药电商
+                                        </span>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="py-8 border-t" style="border-color: rgba(0, 212, 255, 0.2);">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-gray-500">
+                © 2026 互联网影响新体验 | 信息科技课程学习平台
+            </p>
+            <p class="text-gray-600 text-sm mt-2">
+                专为初一学生设计 · 科技未来感教育风格
+            </p>
+        </div>
+    </footer>
+
+    <!-- 章节切换导航 -->
+    <div class="fixed bottom-8 right-8 z-40 flex flex-col space-y-2">
+        <button id="prevChapter" class="w-12 h-12 rounded-full flex items-center justify-center transition-all hover:scale-110" style="background: rgba(0, 212, 255, 0.3);" title="上一章">
+            ↑
+        </button>
+        <button id="nextChapter" class="w-12 h-12 rounded-full flex items-center justify-center transition-all hover:scale-110" style="background: rgba(0, 212, 255, 0.3);" title="下一章">
+            ↓
+        </button>
+    </div>
+
+    <!-- 返回顶部 -->
+    <button id="backToTop" class="fixed bottom-8 left-8 z-40 w-12 h-12 rounded-full flex items-center justify-center transition-all hover:scale-110 hidden" style="background: rgba(0, 212, 255, 0.3);" title="返回顶部">
+        🏠
+    </button>
+
+    <script>
+        // 当前章节索引
+        let currentChapterIndex = 0;
+        const chapters = document.querySelectorAll('.chapter-section');
+        const chapterIds = Array.from(chapters).map(c => c.id);
+        
+        // 语音合成对象
+        let currentSpeech = null;
+        let isSpeaking = false;
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 显示第一章节
+            if (chapters.length > 0) {
+                chapters[0].classList.remove('opacity-0');
+                chapters[0].classList.add('slide-in');
+                updateNavActive(chapterIds[0]);
+            }
+
+            // 移动端菜单切换
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // 关闭移动端菜单
+            document.querySelectorAll('.mobile-nav-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 导航跳转
+            document.querySelectorAll('.nav-item, .mobile-nav-item, .chapter-jump-btn').forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const chapterId = this.dataset.chapter;
+                    if (chapterId) {
+                        scrollToChapter(chapterId);
+                    }
+                });
+            });
+
+            // 上一章/下一章按钮
+            document.getElementById('prevChapter').addEventListener('click', function() {
+                if (currentChapterIndex > 0) {
+                    scrollToChapter(chapterIds[currentChapterIndex - 1]);
+                }
+            });
+
+            document.getElementById('nextChapter').addEventListener('click', function() {
+                if (currentChapterIndex < chapters.length - 1) {
+                    scrollToChapter(chapterIds[currentChapterIndex + 1]);
+                }
+            });
+
+            // 返回顶部
+            const backToTop = document.getElementById('backToTop');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 500) {
+                    backToTop.classList.remove('hidden');
+                } else {
+                    backToTop.classList.add('hidden');
+                }
+            });
+
+            backToTop.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // 视频占位符点击
+            document.querySelectorAll('.video-placeholder').forEach(placeholder => {
+                placeholder.addEventListener('click', function() {
+                    const video = this.parentElement.querySelector('video');
+                    if (video) {
+                        this.style.display = 'none';
+                        video.play();
+                    }
+                });
+            });
+
+            // 语音播报
+            document.querySelectorAll('.speech-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const text = this.dataset.text;
+                    const chapterId = this.dataset.chapter;
+                    stopAllMedia();
+                    speakText(text, chapterId);
+                });
+            });
+
+            // 停止语音
+            document.querySelectorAll('.speech-stop-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    stopSpeech();
+                });
+            });
+
+            // 监听滚动，更新当前章节
+            window.addEventListener('scroll', debounce(updateCurrentChapter, 100));
+        });
+
+        // 滚动到指定章节
+        function scrollToChapter(chapterId) {
+            stopAllMedia();
+            
+            const element = document.getElementById(chapterId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+                element.classList.remove('opacity-0');
+                element.classList.add('slide-in');
+                
+                currentChapterIndex = chapterIds.indexOf(chapterId);
+                updateNavActive(chapterId);
+            }
+        }
+
+        // 更新导航激活状态
+        function updateNavActive(activeId) {
+            document.querySelectorAll('.nav-item, .mobile-nav-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.dataset.chapter === activeId) {
+                    item.classList.add('active');
+                }
+            });
+        }
+
+        // 语音播报
+        function speakText(text, chapterId) {
+            if ('speechSynthesis' in window) {
+                stopSpeech();
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'zh-CN';
+                utterance.rate = 0.9;
+                utterance.pitch = 1.1;
+                
+                const btn = document.querySelector(`.speech-btn[data-chapter="${chapterId}"]`);
+                const stopBtn = document.querySelector(`.speech-stop-btn[data-chapter="${chapterId}"]`);
+                const status = btn.parentElement.querySelector('.speech-status');
+                
+                utterance.onstart = function() {
+                    isSpeaking = true;
+                    currentSpeech = utterance;
+                    btn.classList.add('hidden');
+                    stopBtn.classList.remove('hidden');
+                    stopBtn.classList.add('flex');
+                    status.textContent = '🔊 正在播报...';
+                };
+                
+                utterance.onend = function() {
+                    isSpeaking = false;
+                    currentSpeech = null;
+                    btn.classList.remove('hidden');
+                    stopBtn.classList.add('hidden');
+                    stopBtn.classList.remove('flex');
+                    status.textContent = '✅ 播报完成';
+                    setTimeout(() => {
+                        status.textContent = '';
+                    }, 2000);
+                };
+                
+                utterance.onerror = function() {
+                    isSpeaking = false;
+                    currentSpeech = null;
+                    btn.classList.remove('hidden');
+                    stopBtn.classList.add('hidden');
+                    stopBtn.classList.remove('flex');
+                    status.textContent = '❌ 播报失败';
+                };
+                
+                speechSynthesis.speak(utterance);
+            } else {
+                alert('您的浏览器不支持语音播报功能');
+            }
+        }
+
+        // 停止语音
+        function stopSpeech() {
+            if (speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+            }
+            isSpeaking = false;
+            currentSpeech = null;
+            
+            document.querySelectorAll('.speech-btn').forEach(btn => {
+                btn.classList.remove('hidden');
+            });
+            document.querySelectorAll('.speech-stop-btn').forEach(btn => {
+                btn.classList.add('hidden');
+                btn.classList.remove('flex');
+            });
+            document.querySelectorAll('.speech-status').forEach(status => {
+                status.textContent = '';
+            });
+        }
+
+        // 停止所有媒体（视频+语音）
+        function stopAllMedia() {
+            // 停止语音
+            stopSpeech();
+            
+            // 停止所有视频
+            document.querySelectorAll('video').forEach(video => {
+                video.pause();
+            });
+        }
+
+        // 更新当前章节（滚动监听）
+        function updateCurrentChapter() {
+            const scrollPos = window.scrollY + 200;
+            
+            chapters.forEach((chapter, index) => {
+                const top = chapter.offsetTop;
+                const bottom = top + chapter.offsetHeight;
+                
+                if (scrollPos >= top && scrollPos < bottom) {
+                    if (currentChapterIndex !== index) {
+                        currentChapterIndex = index;
+                        chapter.classList.remove('opacity-0');
+                        chapter.classList.add('slide-in');
+                        updateNavActive(chapterIds[index]);
+                    }
+                }
+            });
+        }
+
+        // 防抖函数
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - <%= subtitle %></title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@4.2.2/dist/tailwind.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="text-white">
+    <!-- 头部导航 -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-opacity-90 backdrop-blur-md" style="background: rgba(10, 14, 39, 0.95);">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <span class="text-3xl">🌐</span>
+                    <div>
+                        <h1 class="text-xl font-bold glow-text" style="color: var(--color-primary);"><%= title %></h1>
+                        <p class="text-xs text-gray-400"><%= subtitle %></p>
+                    </div>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <% chapters.forEach((chapter, index) => { %>
+                        <a href="#<%= chapter.id %>" class="nav-item text-sm text-gray-300 hover:text-white transition-colors py-2" data-chapter="<%= chapter.id %>">
+                            <%= chapter.icon %> <%= chapter.title.replace('互联网 + ', '') %>
+                        </a>
+                    <% }) %>
+                </nav>
+                <button id="mobileMenuBtn" class="md:hidden text-2xl" style="color: var(--color-primary);">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 移动端菜单 -->
+    <div id="mobileMenu" class="fixed inset-0 z-40 hidden" style="background: rgba(10, 14, 39, 0.98);">
+        <div class="container mx-auto px-4 py-20">
+            <nav class="flex flex-col space-y-4">
+                <% chapters.forEach((chapter, index) => { %>
+                    <a href="#<%= chapter.id %>" class="mobile-nav-item text-lg text-gray-300 hover:text-white transition-colors py-3 px-4 rounded-lg" data-chapter="<%= chapter.id %>" style="background: rgba(0, 212, 255, 0.1);">
+                        <%= chapter.icon %> <%= chapter.title %>
+                    </a>
+                <% }) %>
+            </nav>
+        </div>
+    </div>
+
+    <!-- 主要内容区 -->
+    <main class="pt-24 pb-12">
+        <!-- 首页横幅 -->
+        <section id="home" class="container mx-auto px-4 mb-16">
+            <div class="text-center py-16">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6 glow-text" style="color: var(--color-primary);">
+                    <%= title %>
+                </h2>
+                <p class="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                    探索互联网如何改变世界的六大领域，开启你的科技学习之旅
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <% chapters.forEach((chapter, index) => { %>
+                        <a href="#<%= chapter.id %>" class="chapter-jump-btn tech-card px-6 py-3 rounded-full transition-all" data-chapter="<%= chapter.id %>">
+                            <%= chapter.icon %> <%= chapter.title %>
+                        </a>
+                    <% }) %>
+                </div>
+            </div>
+        </section>
+
+        <!-- 章节内容 -->
+        <% chapters.forEach((chapter, index) => { %>
+            <section id="<%= chapter.id %>" class="chapter-section container mx-auto px-4 mb-20 opacity-0" data-index="<%= index %>">
+                <div class="tech-card rounded-2xl p-8">
+                    <!-- 章节标题 -->
+                    <div class="flex items-center mb-8">
+                        <span class="text-5xl mr-4"><%= chapter.icon %></span>
+                        <div>
+                            <h2 class="text-3xl md:text-4xl font-bold" style="color: var(--color-primary);"><%= chapter.title %></h2>
+                            <p class="text-gray-400 mt-2"><%= chapter.description %></p>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- 左侧：视频区域 -->
+                        <div class="space-y-4">
+                            <div class="relative aspect-video rounded-xl overflow-hidden glow-border" style="background: #000;">
+                                <video 
+                                    id="video-<%= chapter.id %>" 
+                                    class="w-full h-full object-cover"
+                                    controls
+                                    preload="metadata"
+                                >
+                                    <source src="<%= chapter.content.video %>" type="video/mp4">
+                                    您的浏览器不支持视频播放
+                                </video>
+                                <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50 video-placeholder">
+                                    <div class="text-center">
+                                        <span class="text-6xl mb-4 block">🎬</span>
+                                        <p class="text-gray-300">点击播放讲解视频</p>
+                                        <p class="text-sm text-gray-500 mt-2">（请放置视频文件：<%= chapter.content.video %>）</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 语音播报控制 -->
+                            <div class="flex items-center space-x-4 p-4 rounded-xl" style="background: rgba(0, 212, 255, 0.1);">
+                                <button 
+                                    class="speech-btn flex items-center space-x-2 px-6 py-3 rounded-full transition-all hover:scale-105"
+                                    style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));"
+                                    data-chapter="<%= chapter.id %>"
+                                    data-text="<%= chapter.content.speechText %>"
+                                >
+                                    <span class="text-xl">🔊</span>
+                                    <span>播放语音讲解</span>
+                                </button>
+                                <button 
+                                    class="speech-stop-btn hidden items-center space-x-2 px-6 py-3 rounded-full transition-all hover:scale-105"
+                                    style="background: rgba(255, 100, 100, 0.3); border: 1px solid #ff6464;"
+                                    data-chapter="<%= chapter.id %>"
+                                >
+                                    <span class="text-xl">⏹</span>
+                                    <span>停止播放</span>
+                                </button>
+                                <div class="speech-status text-sm text-gray-400 ml-4"></div>
+                            </div>
+                        </div>
+
+                        <!-- 右侧：内容区域 -->
+                        <div class="space-y-6">
+                            <!-- 介绍 -->
+                            <div>
+                                <h3 class="text-xl font-semibold mb-3 flex items-center" style="color: var(--color-accent);">
+                                    <span class="mr-2">📖</span> 内容介绍
+                                </h3>
+                                <p class="text-gray-300 leading-relaxed">
+                                    <%= chapter.content.introduction %>
+                                </p>
+                            </div>
+
+                            <!-- 核心要点 -->
+                            <div>
+                                <h3 class="text-xl font-semibold mb-3 flex items-center" style="color: var(--color-accent);">
+                                    <span class="mr-2">💡</span> 核心要点
+                                </h3>
+                                <ul class="space-y-2">
+                                    <% chapter.content.keyPoints.forEach((point, i) => { %>
+                                        <li class="flex items-start p-3 rounded-lg transition-all hover:translate-x-2" style="background: rgba(0, 212, 255, 0.05);">
+                                            <span class="mr-3 text-lg" style="color: var(--color-primary);">▸</span>
+                                            <span class="text-gray-300"><%= point %></span>
+                                        </li>
+                                    <% }) %>
+                                </ul>
+                            </div>
+
+                            <!-- 实际应用 -->
+                            <div>
+                                <h3 class="text-xl font-semibold mb-3 flex items-center" style="color: var(--color-accent);">
+                                    <span class="mr-2">🌍</span> 实际应用
+                                </h3>
+                                <div class="flex flex-wrap gap-2">
+                                    <% chapter.content.examples.forEach((example, i) => { %>
+                                        <span class="px-4 py-2 rounded-full text-sm" style="background: rgba(0, 255, 136, 0.15); color: var(--color-accent); border: 1px solid rgba(0, 255, 136, 0.3);">
+                                            <%= example %>
+                                        </span>
+                                    <% }) %>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        <% }) %>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="py-8 border-t" style="border-color: rgba(0, 212, 255, 0.2);">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-gray-500">
+                © <%= currentYear %> <%= title %> | 信息科技课程学习平台
+            </p>
+            <p class="text-gray-600 text-sm mt-2">
+                专为初一学生设计 · 科技未来感教育风格
+            </p>
+        </div>
+    </footer>
+
+    <!-- 章节切换导航 -->
+    <div class="fixed bottom-8 right-8 z-40 flex flex-col space-y-2">
+        <button id="prevChapter" class="w-12 h-12 rounded-full flex items-center justify-center transition-all hover:scale-110" style="background: rgba(0, 212, 255, 0.3);" title="上一章">
+            ↑
+        </button>
+        <button id="nextChapter" class="w-12 h-12 rounded-full flex items-center justify-center transition-all hover:scale-110" style="background: rgba(0, 212, 255, 0.3);" title="下一章">
+            ↓
+        </button>
+    </div>
+
+    <!-- 返回顶部 -->
+    <button id="backToTop" class="fixed bottom-8 left-8 z-40 w-12 h-12 rounded-full flex items-center justify-center transition-all hover:scale-110 hidden" style="background: rgba(0, 212, 255, 0.3);" title="返回顶部">
+        🏠
+    </button>
+
+    <script>
+        // 当前章节索引
+        let currentChapterIndex = 0;
+        const chapters = document.querySelectorAll('.chapter-section');
+        const chapterIds = Array.from(chapters).map(c => c.id);
+        
+        // 语音合成对象
+        let currentSpeech = null;
+        let isSpeaking = false;
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 显示第一章节
+            if (chapters.length > 0) {
+                chapters[0].classList.remove('opacity-0');
+                chapters[0].classList.add('slide-in');
+                updateNavActive(chapterIds[0]);
+            }
+
+            // 移动端菜单切换
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // 关闭移动端菜单
+            document.querySelectorAll('.mobile-nav-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 导航跳转
+            document.querySelectorAll('.nav-item, .mobile-nav-item, .chapter-jump-btn').forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const chapterId = this.dataset.chapter;
+                    if (chapterId) {
+                        scrollToChapter(chapterId);
+                    }
+                });
+            });
+
+            // 上一章/下一章按钮
+            document.getElementById('prevChapter').addEventListener('click', function() {
+                if (currentChapterIndex > 0) {
+                    scrollToChapter(chapterIds[currentChapterIndex - 1]);
+                }
+            });
+
+            document.getElementById('nextChapter').addEventListener('click', function() {
+                if (currentChapterIndex < chapters.length - 1) {
+                    scrollToChapter(chapterIds[currentChapterIndex + 1]);
+                }
+            });
+
+            // 返回顶部
+            const backToTop = document.getElementById('backToTop');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 500) {
+                    backToTop.classList.remove('hidden');
+                } else {
+                    backToTop.classList.add('hidden');
+                }
+            });
+
+            backToTop.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // 视频占位符点击
+            document.querySelectorAll('.video-placeholder').forEach(placeholder => {
+                placeholder.addEventListener('click', function() {
+                    const video = this.parentElement.querySelector('video');
+                    if (video) {
+                        this.style.display = 'none';
+                        video.play();
+                    }
+                });
+            });
+
+            // 语音播报
+            document.querySelectorAll('.speech-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const text = this.dataset.text;
+                    const chapterId = this.dataset.chapter;
+                    stopAllMedia();
+                    speakText(text, chapterId);
+                });
+            });
+
+            // 停止语音
+            document.querySelectorAll('.speech-stop-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    stopSpeech();
+                });
+            });
+
+            // 监听滚动，更新当前章节
+            window.addEventListener('scroll', debounce(updateCurrentChapter, 100));
+        });
+
+        // 滚动到指定章节
+        function scrollToChapter(chapterId) {
+            stopAllMedia();
+            
+            const element = document.getElementById(chapterId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+                element.classList.remove('opacity-0');
+                element.classList.add('slide-in');
+                
+                currentChapterIndex = chapterIds.indexOf(chapterId);
+                updateNavActive(chapterId);
+            }
+        }
+
+        // 更新导航激活状态
+        function updateNavActive(activeId) {
+            document.querySelectorAll('.nav-item, .mobile-nav-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.dataset.chapter === activeId) {
+                    item.classList.add('active');
+                }
+            });
+        }
+
+        // 语音播报
+        function speakText(text, chapterId) {
+            if ('speechSynthesis' in window) {
+                stopSpeech();
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'zh-CN';
+                utterance.rate = 0.9;
+                utterance.pitch = 1.1;
+                
+                const btn = document.querySelector(`.speech-btn[data-chapter="${chapterId}"]`);
+                const stopBtn = document.querySelector(`.speech-stop-btn[data-chapter="${chapterId}"]`);
+                const status = btn.parentElement.querySelector('.speech-status');
+                
+                utterance.onstart = function() {
+                    isSpeaking = true;
+                    currentSpeech = utterance;
+                    btn.classList.add('hidden');
+                    stopBtn.classList.remove('hidden');
+                    stopBtn.classList.add('flex');
+                    status.textContent = '🔊 正在播报...';
+                };
+                
+                utterance.onend = function() {
+                    isSpeaking = false;
+                    currentSpeech = null;
+                    btn.classList.remove('hidden');
+                    stopBtn.classList.add('hidden');
+                    stopBtn.classList.remove('flex');
+                    status.textContent = '✅ 播报完成';
+                    setTimeout(() => {
+                        status.textContent = '';
+                    }, 2000);
+                };
+                
+                utterance.onerror = function() {
+                    isSpeaking = false;
+                    currentSpeech = null;
+                    btn.classList.remove('hidden');
+                    stopBtn.classList.add('hidden');
+                    stopBtn.classList.remove('flex');
+                    status.textContent = '❌ 播报失败';
+                };
+                
+                speechSynthesis.speak(utterance);
+            } else {
+                alert('您的浏览器不支持语音播报功能');
+            }
+        }
+
+        // 停止语音
+        function stopSpeech() {
+            if (speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+            }
+            isSpeaking = false;
+            currentSpeech = null;
+            
+            document.querySelectorAll('.speech-btn').forEach(btn => {
+                btn.classList.remove('hidden');
+            });
+            document.querySelectorAll('.speech-stop-btn').forEach(btn => {
+                btn.classList.add('hidden');
+                btn.classList.remove('flex');
+            });
+            document.querySelectorAll('.speech-status').forEach(status => {
+                status.textContent = '';
+            });
+        }
+
+        // 停止所有媒体（视频+语音）
+        function stopAllMedia() {
+            // 停止语音
+            stopSpeech();
+            
+            // 停止所有视频
+            document.querySelectorAll('video').forEach(video => {
+                video.pause();
+            });
+        }
+
+        // 更新当前章节（滚动监听）
+        function updateCurrentChapter() {
+            const scrollPos = window.scrollY + 200;
+            
+            chapters.forEach((chapter, index) => {
+                const top = chapter.offsetTop;
+                const bottom = top + chapter.offsetHeight;
+                
+                if (scrollPos >= top && scrollPos < bottom) {
+                    if (currentChapterIndex !== index) {
+                        currentChapterIndex = index;
+                        chapter.classList.remove('opacity-0');
+                        chapter.classList.add('slide-in');
+                        updateNavActive(chapterIds[index]);
+                    }
+                }
+            });
+        }
+
+        // 防抖函数
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+    </script>
+</body>
+</html>

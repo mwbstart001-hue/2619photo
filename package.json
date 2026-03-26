@@ -1,0 +1,27 @@
+{
+  "name": "edu-site-gen",
+  "version": "1.0.0",
+  "description": "信息科技学科静态网站生成工具",
+  "main": "index.js",
+  "bin": {
+    "edu-site-gen": "./bin/cli.js"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "gen": "node bin/cli.js build",
+    "list": "node bin/cli.js list"
+  },
+  "keywords": ["教育", "静态网站", "生成器", "信息科技"],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@tailwindcss/vite": "^4.2.2",
+    "commander": "^14.0.3",
+    "ejs": "^5.0.1",
+    "tailwindcss": "^4.2.2",
+    "vite": "^8.0.3"
+  }
+}
